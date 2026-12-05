@@ -1,0 +1,489 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --color-primary: #0b3d24;
+  --color-secondary: #0f4a2c;
+  --color-accent: #ffd54a;
+  --color-card: #124f30;
+  --color-cta: #ff2d2d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: #062016;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Atmosphere */
+.jeeto-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.jeeto-atmosphere__base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #145532 0%, transparent 55%),
+    radial-gradient(90% 70% at 100% 20%, rgba(120, 30, 30, 0.28) 0%, transparent 50%),
+    radial-gradient(80% 60% at 0% 80%, rgba(255, 213, 74, 0.12) 0%, transparent 45%),
+    linear-gradient(165deg, #0c3f26 0%, #08301c 42%, #04180f 100%);
+}
+
+.jeeto-atmosphere__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 35% at 50% 8%, rgba(255, 213, 74, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 85% 45%, rgba(255, 45, 45, 0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 35% at 12% 55%, rgba(40, 160, 90, 0.16) 0%, transparent 70%);
+  mix-blend-mode: soft-light;
+  animation: jeeto-glow-pulse 12s ease-in-out infinite alternate;
+}
+
+.jeeto-atmosphere__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+
+@keyframes jeeto-glow-pulse {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jeeto-atmosphere__glow,
+  .jeeto-download-btn:hover .download-icon,
+  .jeeto-float {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Brand wordmark */
+.jeeto-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.08em;
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.jeeto-wordmark__name {
+  background: linear-gradient(180deg, #ffe9a3 0%, #ffd54a 42%, #e6a800 78%, #c79200 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(80, 40, 0, 0.55));
+}
+
+.jeeto-wordmark__num {
+  background: linear-gradient(180deg, #ff6b6b 0%, #ff2d2d 45%, #c91018 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(90, 0, 0, 0.55));
+}
+
+/* Download CTA */
+.jeeto-download-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.2rem 0.9rem 1.55rem;
+  border-radius: 1.15rem;
+  color: #0b3d24;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 236, 180, 0.95);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 36%),
+    linear-gradient(145deg, #ffe9a3 0%, #ffd54a 38%, #f0b90b 72%, #d4a017 100%);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(120, 70, 0, 0.35),
+    0 0 28px rgba(255, 213, 74, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.jeeto-download-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.jeeto-download-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.jeeto-download-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 45%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+}
+
+.jeeto-download-btn:hover::before {
+  transform: translateX(120%);
+}
+
+.jeeto-download-btn .download-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #ff5a5a 0%, #ff2d2d 52%, #b40f16 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 213, 74, 0.55);
+}
+
+.jeeto-download-btn:hover .download-icon {
+  animation: jeeto-bounce 0.5s ease infinite;
+}
+
+.jeeto-download-btn .download-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.jeeto-download-btn__label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.08rem;
+  line-height: 1.05;
+}
+
+.jeeto-download-btn__title {
+  font-size: 1em;
+}
+
+.jeeto-download-btn__meta {
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(11, 61, 36, 0.72);
+}
+
+/* Play Now CTA — red brand action */
+.jeeto-play-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.2rem 0.9rem 1.55rem;
+  border-radius: 1.15rem;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 180, 180, 0.55);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 36%),
+    linear-gradient(145deg, #ff6b6b 0%, #ff2d2d 45%, #c91018 100%);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(120, 20, 20, 0.35),
+    0 0 24px rgba(255, 45, 45, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.jeeto-play-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.jeeto-play-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.jeeto-play-btn .download-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #ffe9a3 0%, #ffd54a 52%, #d4a017 100%);
+  color: #0b3d24;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.jeeto-play-btn .download-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.jeeto-play-btn .jeeto-download-btn__meta {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@keyframes jeeto-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Phone frame */
+.phone-frame {
+  position: relative;
+  border-radius: 1.85rem;
+  border: 5px solid #0a2f1c;
+  background: #061a10;
+  padding: 4px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 213, 74, 0.3);
+}
+
+.phone-frame__side {
+  position: absolute;
+  width: 4px;
+  border-radius: 999px;
+  background: #1a5c38;
+}
+
+.phone-frame__side--left {
+  left: -8px;
+  top: 4.5rem;
+  height: 2.5rem;
+}
+
+.phone-frame__side--right {
+  right: -8px;
+  top: 6rem;
+  height: 3.5rem;
+}
+
+.phone-frame__notch {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  z-index: 10;
+  height: 1rem;
+  width: 4.5rem;
+  transform: translateX(-50%);
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: #061a10;
+}
+
+.phone-frame__speaker {
+  position: absolute;
+  left: 50%;
+  top: 0.3rem;
+  height: 0.22rem;
+  width: 1.7rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #145232;
+}
+
+.phone-frame__camera {
+  position: absolute;
+  right: 0.65rem;
+  top: 0.28rem;
+  height: 0.35rem;
+  width: 0.35rem;
+  border-radius: 999px;
+  background: #1d3144;
+}
+
+.phone-frame__screen {
+  overflow: hidden;
+  border-radius: 1.45rem;
+  background: #000;
+}
+
+.phone-frame__home {
+  position: absolute;
+  bottom: 0.35rem;
+  left: 50%;
+  height: 0.2rem;
+  width: 3.75rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.screenshot-scroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screenshot-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.feature-card,
+.panel-card {
+  border: 1px solid rgba(255, 213, 74, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  background: linear-gradient(180deg, rgba(18, 79, 48, 0.95), rgba(11, 61, 36, 0.92));
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.feature-card:hover,
+.panel-card:hover {
+  border-color: rgba(255, 213, 74, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.jeeto-float {
+  animation: jeeto-float 5.5s ease-in-out infinite;
+}
+
+@keyframes jeeto-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 213, 74, 0.28);
+  background: rgba(255, 213, 74, 0.08);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd54a;
+}
+
+.install-step {
+  position: relative;
+}
+
+.install-step__num {
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe9a3, #f0b90b);
+  color: #0b3d24;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(255, 213, 74, 0.25);
+}
+
+.sticky-download-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  border-top: 1px solid rgba(255, 213, 74, 0.25);
+  background: rgba(8, 48, 28, 0.96);
+  backdrop-filter: blur(12px);
+  padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom));
+}
+
+.sticky-download-bar .jeeto-download-btn,
+.sticky-download-bar .jeeto-play-btn {
+  gap: 0.45rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.7rem;
+  border-radius: 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+.sticky-download-bar .jeeto-download-btn .download-icon,
+.sticky-download-bar .jeeto-play-btn .download-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 0.45rem;
+}
+
+.sticky-download-bar .jeeto-download-btn .download-icon svg,
+.sticky-download-bar .jeeto-play-btn .download-icon svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.sticky-download-bar .jeeto-download-btn__title {
+  font-size: 0.78rem;
+  line-height: 1.1;
+}
+
+.sticky-download-bar .jeeto-download-btn__meta {
+  font-size: 0.55rem;
+}
+
+@media (min-width: 768px) {
+  .sticky-download-bar {
+    display: none;
+  }
+}
