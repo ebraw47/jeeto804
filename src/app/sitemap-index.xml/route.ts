@@ -1,19 +1,25 @@
 import { NextResponse } from "next/server";
-import { SITE_URL, escapeXml } from "@/lib/sitemapData";
+import {
+  LAST_MODIFIED,
+  SITE_URL,
+  SITEMAP_XML_HEADERS,
+  escapeXml,
+} from "@/lib/sitemapData";
 
 export function GET() {
+  const children = ["index.xml", "image-sitemap.xml"];
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>${escapeXml(`${SITE_URL}/sitemap.xml`)}</loc>
-    <lastmod>2026-12-06</lastmod>
-  </sitemap>
+${children
+  .map(
+    (path) => `  <sitemap>
+    <loc>${escapeXml(`${SITE_URL}/${path}`)}</loc>
+    <lastmod>${LAST_MODIFIED}</lastmod>
+  </sitemap>`,
+  )
+  .join("\n")}
 </sitemapindex>`;
 
-  return new NextResponse(xml, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=86400",
-    },
-  });
+  return new NextResponse(xml, { headers: SITEMAP_XML_HEADERS });
 }

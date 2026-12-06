@@ -1,5 +1,10 @@
 export const SITE_URL = "https://jeeto804app.com";
-const LAST_MODIFIED = "2026-12-06";
+export const LAST_MODIFIED = "2026-12-06";
+
+export const SITEMAP_XML_HEADERS = {
+  "Content-Type": "application/xml; charset=utf-8",
+  "Cache-Control": "public, max-age=3600, s-maxage=86400",
+} as const;
 
 export type SitemapImage = {
   path: string;
