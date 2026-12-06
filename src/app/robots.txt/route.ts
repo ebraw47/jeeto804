@@ -15,6 +15,7 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+Sitemap: ${SITE_URL}/sitemap-index.xml
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
