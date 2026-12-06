@@ -95,3 +95,46 @@ export function escapeXml(value: string) {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
 }
+
+export function buildPageSitemapXml() {
+  const urls = SITEMAP_PAGES.map(
+    (page) => `  <url>
+    <loc>${escapeXml(absoluteUrl(page.path))}</loc>
+    <lastmod>${page.lastModified}</lastmod>
+    <changefreq>${page.changeFrequency}</changefreq>
+    <priority>${page.priority.toFixed(1)}</priority>
+  </url>`,
+  ).join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>`;
+}
+
+export function buildImageSitemapXml() {
+  const urls = SITEMAP_PAGES.filter((page) => (page.images?.length ?? 0) > 0)
+    .map((page) => {
+      const images = (page.images ?? [])
+        .map(
+          (image) => `    <image:image>
+      <image:loc>${escapeXml(absoluteUrl(image.path))}</image:loc>
+      <image:title>${escapeXml(image.title)}</image:title>
+      <image:caption>${escapeXml(image.caption)}</image:caption>
+    </image:image>`,
+        )
+        .join("\n");
+
+      return `  <url>
+    <loc>${escapeXml(absoluteUrl(page.path))}</loc>
+${images}
+  </url>`;
+    })
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls}
+</urlset>`;
+}
