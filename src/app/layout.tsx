@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import WebVitalsTracker from "@/components/WebVitalsTracker";
-import { BRAND, HOME_META, SITE_URL } from "@/content/home";
+import { BRAND, FACEBOOK_URL, HOME_META, SITE_URL } from "@/content/home";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -150,6 +150,7 @@ export default function RootLayout({
               name: BRAND,
               url: SITE_URL,
               logo: `${SITE_URL}/assets/jeeto804-hero-logo.webp`,
+              sameAs: [FACEBOOK_URL],
               description:
                 "JEETO804 Android game APK guide with verified screenshots, login and registration help, and install instructions.",
             }),

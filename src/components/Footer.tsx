@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND, DOWNLOAD_URL, SITE_DOMAIN } from "@/content/home";
+import { BRAND, DOWNLOAD_URL, FACEBOOK_URL, SITE_DOMAIN } from "@/content/home";
 
 export default function Footer() {
   return (
@@ -11,6 +11,14 @@ export default function Footer() {
             Dedicated Android landing page for the JEETO804 game APK — screenshots,
             login and registration guidance, and a trusted download path.
           </p>
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex text-sm font-semibold text-accent transition hover:text-white"
+          >
+            Follow JEETO804 on Facebook
+          </a>
         </div>
 
         <div>

@@ -1,4 +1,6 @@
 export const DOWNLOAD_URL = "https://qwe.jeeto804app.life/?dl=4a2xol";
+export const FACEBOOK_URL =
+  "https://www.facebook.com/share/1hAoMMFzz7/?mibextid=wwXIfr";
 
 export const SITE_DOMAIN = "jeeto804app.com";
 export const SITE_URL = `https://${SITE_DOMAIN}`;
